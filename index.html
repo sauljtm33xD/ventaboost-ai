@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VentaBoost AI — Vende más y protege tus márgenes</title>
+<meta name="description" content="Genera descripciones SEO, anuncios para Meta/TikTok y calcula tu ganancia real y CPA máximo. 3 pruebas gratis sin registro.">
+<style>
+:root{--indigo:#4f46e5;--indigo2:#4338ca;--ink:#0f172a;--mut:#64748b;--bg:#f8fafc;--line:#e2e8f0;--ok:#059669;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1e293b}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink)}
+.logo b{background:var(--indigo);color:#fff;padding:4px 10px;border-radius:8px}
+.logo span{color:var(--indigo)}
+.badge{background:#eef2ff;color:var(--indigo2);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.btn{background:var(--indigo);color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--indigo2)}
+.btn.big{width:100%;padding:14px;font-size:16px;border-radius:12px}
+header{max-width:960px;margin:0 auto;text-align:center;padding:36px 16px 10px}
+header h1{font-size:clamp(28px,5vw,46px);color:var(--ink);margin:0 0 12px}
+header p{color:var(--mut);font-size:17px;max-width:680px;margin:0 auto}
+main{max-width:1024px;margin:0 auto;padding:20px 16px 70px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:10px 4px;font-weight:700;font-size:16px;color:var(--mut);cursor:pointer}
+.tabs button.on{color:var(--indigo);border-bottom:3px solid var(--indigo)}
+.grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:820px){.grid{grid-template-columns:5fr 7fr}.grid.calc{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;height:fit-content}
+.card h2{margin:0 0 16px;font-size:18px;color:var(--ink)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.out{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.out .tag{font-size:12px;font-weight:800;letter-spacing:.04em}
+.out p{white-space:pre-line;font-size:15px;line-height:1.55;margin:10px 0 0}
+.copy{float:right;background:#f1f5f9;border:0;border-radius:8px;padding:5px 12px;cursor:pointer;font-weight:600}
+.empty{border:2px dashed #cbd5e1;border-radius:16px;padding:44px 20px;text-align:center;color:#94a3b8;background:#fff}
+.dark{background:var(--ink);color:#fff;border-radius:16px;padding:24px}
+.dark .k{color:#818cf8;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dark h3{margin:6px 0 20px;font-size:24px}
+.line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding:12px 0}
+.line span{color:#94a3b8}.net{font-size:30px;font-weight:800;color:#34d399}.cpa{font-size:20px;font-weight:800;color:#fbbf24}
+.tip{background:#1e293b;color:#cbd5e1;border-radius:10px;padding:12px;font-size:13px;margin-top:20px;line-height:1.5}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:28px;text-align:center}
+.price{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0}
+.price b{font-size:32px;color:var(--ink)}
+a.pay{display:block;background:var(--indigo);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;margin-bottom:12px}
+.close{background:none;border:0;color:#94a3b8;cursor:pointer;font-size:13px}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:0 16px 34px}
+.verdict{font-weight:700;margin-top:14px;font-size:15px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><b>VB</b>VentaBoost&nbsp;<span>AI</span></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="badge" id="creditsBadge">3 pruebas gratis</span>
+    <button class="btn" onclick="openModal()">Pasar a Pro ($249 MXN)</button>
+  </div>
+</nav>
+
+<header>
+  <h1>Vende más y protege tus márgenes</h1>
+  <p>Genera descripciones persuasivas, anuncios listos para Meta y TikTok, y calcula tu ganancia real antes de invertir un peso en publicidad.</p>
+</header>
+
+<main>
+  <div class="tabs">
+    <button id="tabGen" class="on" onclick="switchTab('gen')">1. Generador de Campañas</button>
+    <button id="tabCalc" onclick="switchTab('calc')">2. Calculadora de Ganancia y CPA</button>
+  </div>
+
+  <section id="sectionGen" class="grid">
+    <div class="card">
+      <h2>Datos de tu producto</h2>
+      <label>Nombre del producto</label>
+      <input id="prodName" placeholder="Ej. Termo Inteligente LED 500ml">
+      <label>Beneficio principal o problema que resuelve</label>
+      <textarea id="prodBenefit" rows="3" placeholder="Ej. Mantiene el café caliente 12h y muestra la temperatura exacta en la tapa"></textarea>
+      <label>Cliente ideal</label>
+      <input id="prodAudience" placeholder="Ej. Oficinistas, estudiantes y viajeros">
+      <label>Precio (opcional)</label>
+      <input id="prodPrice" placeholder="Ej. $499 MXN">
+      <label>Tono</label>
+      <select id="prodTone">
+        <option value="directo">Directo y vendedor</option>
+        <option value="premium">Premium</option>
+        <option value="urgente">Urgente / oferta</option>
+        <option value="cercano">Cercano y amigable</option>
+      </select>
+      <div style="height:16px"></div>
+      <button class="btn big" onclick="generateCopy()">Generar Campaña Completa ✨</button>
+    </div>
+    <div id="results">
+      <div class="empty">Completa los datos para generar tu ficha de venta, anuncios, mensaje de WhatsApp y guion viral.</div>
+    </div>
+  </section>
+
+  <section id="sectionCalc" class="grid calc hidden">
+    <div class="card">
+      <h2>Costos y comisiones</h2>
+      <div class="row2">
+        <div><label>Precio de venta ($)</label><input id="cPrice" type="number" value="500" oninput="calc()"></div>
+        <div><label>Costo producto ($)</label><input id="cCost" type="number" value="150" oninput="calc()"></div>
+        <div><label>Comisión plataforma (%)</label><input id="cFee" type="number" value="15" oninput="calc()"></div>
+        <div><label>Costo envío ($)</label><input id="cShip" type="number" value="90" oninput="calc()"></div>
+        <div><label>Impuestos / IVA (%)</label><input id="cTax" type="number" value="16" oninput="calc()"></div>
+        <div><label>Empaque y otros ($)</label><input id="cOther" type="number" value="0" oninput="calc()"></div>
+      </div>
+      <label>Plataforma (ajusta comisión típica)</label>
+      <select id="cPlatform" onchange="setFee()">
+        <option value="">Manual</option>
+        <option value="15">Mercado Libre (~15%)</option>
+        <option value="15">Amazon MX (~15%)</option>
+        <option value="8">Shopify / tienda propia (~8% con pasarela)</option>
+        <option value="0">WhatsApp / Instagram directo (0%)</option>
+      </select>
+    </div>
+    <div class="dark">
+      <span class="k">Diagnóstico financiero</span>
+      <h3>Tu rentabilidad real</h3>
+      <div class="line"><span>Ganancia neta por venta</span><span class="net" id="resNet">$0.00</span></div>
+      <div class="line"><span>Margen neto</span><b id="resMargin">0%</b></div>
+      <div class="line"><span>CPA máximo (tope Ads)</span><span class="cpa" id="resCpa">$0.00</span></div>
+      <div class="line"><span>Precio mínimo para no perder</span><b id="resMin">$0.00</b></div>
+      <p class="verdict" id="resVerdict"></p>
+      <p class="tip">💡 Nunca pagues más de tu CPA máximo por conseguir una venta en Ads, o perderás dinero en cada pedido.</p>
+    </div>
+  </section>
+</main>
+
+<footer>VentaBoost AI · Hecho para vendedores online en México y LATAM · 3 pruebas gratis, sin registro ni tarjeta.</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="box">
+    <h2 style="margin:0 0 8px;color:var(--ink)">Desbloquea VentaBoost Pro</h2>
+    <p style="color:var(--mut);font-size:14px">Generaciones ilimitadas, todos los tonos y calculadora completa para escalar tus ventas hoy mismo.</p>
+    <div class="price"><b>$249 MXN</b> <span style="color:var(--mut)">/ mes ($14 USD)</span></div>
+    <a class="pay" id="payLink" href="#" target="_blank" rel="noopener">Activar Acceso Pro Ahora</a>
+    <button class="close" onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+// Link de pago: se configura con ?pago=URL en la dirección, o editando esta línea.
+const PAY_URL = new URLSearchParams(location.search).get('pago') || localStorage.getItem('vb_pay') || '#';
+if (new URLSearchParams(location.search).get('pago')) localStorage.setItem('vb_pay', PAY_URL);
+document.getElementById('payLink').href = PAY_URL;
+
+let credits = parseInt(localStorage.getItem('vb_credits') ?? '3');
+function updateCredits(){document.getElementById('creditsBadge').textContent = credits>0 ? credits+' pruebas gratis' : 'Pruebas agotadas';}
+updateCredits();
+
+function switchTab(t){
+  document.getElementById('sectionGen').classList.toggle('hidden',t!=='gen');
+  document.getElementById('sectionCalc').classList.toggle('hidden',t!=='calc');
+  document.getElementById('tabGen').classList.toggle('on',t==='gen');
+  document.getElementById('tabCalc').classList.toggle('on',t==='calc');
+}
+function openModal(){document.getElementById('modal').classList.remove('hidden');}
+function closeModal(){document.getElementById('modal').classList.add('hidden');}
+function setFee(){const v=document.getElementById('cPlatform').value;if(v!==''){document.getElementById('cFee').value=v;calc();}}
+
+function calc(){
+  const g=id=>parseFloat(document.getElementById(id).value)||0;
+  const p=g('cPrice'),c=g('cCost'),f=g('cFee'),s=g('cShip'),t=g('cTax'),o=g('cOther');
+  const net=p-c-(p*f/100)-s-(p*t/100)-o;
+  const margin=p>0?net/p*100:0;
+  const denom=1-(f+t)/100;
+  const minPrice=denom>0?(c+s+o)/denom:0;
+  document.getElementById('resNet').textContent='$'+net.toFixed(2);
+  document.getElementById('resNet').style.color=net>=0?'#34d399':'#f87171';
+  document.getElementById('resMargin').textContent=margin.toFixed(1)+'%';
+  document.getElementById('resCpa').textContent='$'+Math.max(0,net).toFixed(2);
+  document.getElementById('resMin').textContent='$'+minPrice.toFixed(2);
+  const v=document.getElementById('resVerdict');
+  if(net<0){v.textContent='🔴 Estás perdiendo dinero en cada venta. Sube el precio a por lo menos $'+minPrice.toFixed(0)+'.';v.style.color='#f87171';}
+  else if(margin<15){v.textContent='🟡 Margen justo. Cuida tu CPA: máximo $'+net.toFixed(0)+' por venta en anuncios.';v.style.color='#fbbf24';}
+  else{v.textContent='🟢 Margen sano. Puedes invertir hasta $'+net.toFixed(0)+' por venta en Ads y seguir ganando.';v.style.color='#34d399';}
+}
+calc();
+
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function block(tag,color,text){
+  return '<div class="out"><button class="copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.nextElementSibling.innerText);this.textContent=\'¡Copiado!\'">Copiar</button><span class="tag" style="color:'+color+'">'+tag+'</span><p>'+esc(text)+'</p></div>';
+}
+function generateCopy(){
+  if(credits<=0){openModal();return;}
+  const n=document.getElementById('prodName').value.trim();
+  const b=document.getElementById('prodBenefit').value.trim();
+  const a=document.getElementById('prodAudience').value.trim()||'compradores online';
+  const pr=document.getElementById('prodPrice').value.trim();
+  const tone=document.getElementById('prodTone').value;
+  if(!n||!b){alert('Ingresa nombre y beneficio del producto.');return;}
+  credits--;localStorage.setItem('vb_credits',credits);updateCredits();
+  const priceLine=pr?('\n💰 Precio: '+pr):'';
+  const hooks={directo:'🛑 ATENCIÓN '+a.toUpperCase()+':',premium:'✨ Para '+a+' que no se conforman con lo básico:',urgente:'⏰ ÚLTIMAS PIEZAS para '+a+':',cercano:'Hola 👋 si eres de '+a+', esto te va a encantar:'};
+  const seo='🔥 '+n.toUpperCase()+' — Ideal para '+a+'.\n\n'+b+'\n\n✅ Envío rápido y seguro a todo México.\n✅ Garantía de satisfacción.\n✅ Compra protegida.'+priceLine;
+  const meta=hooks[tone]+'\n\nConoce '+n+': '+b+'\n\nDeja de perder tiempo y dinero con soluciones que no funcionan. Haz clic en "Comprar ahora" antes de que se agote el inventario 👇'+priceLine;
+  const wa='Hola 👋 gracias por tu interés en '+n+'.\n\nLo que más les gusta a nuestros clientes: '+b+(pr?('\n\nEl precio es '+pr+', con envío incluido.'):'')+'\n\n¿Te aparto uno? Quedan pocas piezas y hoy sale tu envío 📦';
+  const tik='[0-3s Gancho] "Si eres de '+a+', deja de hacer esto mal…"\n[3-12s Demo] "Mira cómo '+n+' lo resuelve: '+b+'"\n[12-20s Cierre] "Consigue el tuyo en el enlace de mi perfil antes de que se agote."';
+  const titles='1. '+n+' | '+b.split('.')[0]+'\n2. '+n+' para '+a+' — Envío a todo México\n3. '+n+' Original con Garantía'+(pr?' — '+pr:'');
+  document.getElementById('results').innerHTML=
+    block('1. DESCRIPCIÓN SEO (Mercado Libre / Amazon / Shopify)','#4f46e5',seo)+
+    block('2. ANUNCIO META ADS (Facebook / Instagram)','#059669',meta)+
+    block('3. MENSAJE DE CIERRE WHATSAPP','#128c7e',wa)+
+    block('4. GUION TIKTOK / REELS (20s)','#e11d48',tik)+
+    block('5. TÍTULOS DE PUBLICACIÓN','#d97706',titles);
+}
+</script>
+</body>
+</html>
