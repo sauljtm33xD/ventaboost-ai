@@ -139,7 +139,7 @@ footer{text-align:center;color:#94a3b8;font-size:13px;padding:0 16px 34px}
     <p style="color:var(--mut);font-size:14px">Generaciones ilimitadas, todos los tonos y calculadora completa para escalar tus ventas hoy mismo.</p>
     <div class="price"><b>$249 MXN</b> <span style="color:var(--mut)">/ mes ($14 USD)</span></div>
     <a class="pay" id="payLink" href="#" target="_blank" rel="noopener">Activar Acceso Pro Ahora</a>
-    <p style="font-size:13px;color:var(--mut)">¿Ya pagaste? Escribe tu código de activación:</p>
+    <p style="font-size:13px;color:var(--mut)">¿Ya pagaste? Escribe el código de activación que te entregamos tras tu pago (válido 30 días):</p>
     <input id="proCode" placeholder="Código Pro" style="margin-bottom:10px">
     <button class="btn" style="width:100%" onclick="activatePro()">Activar Pro</button>
     <div style="height:10px"></div>
@@ -148,13 +148,17 @@ footer{text-align:center;color:#94a3b8;font-size:13px;padding:0 16px 34px}
 </div>
 
 <script>
-// Link de pago: se configura con ?pago=URL en la dirección, o editando esta línea.
-const PAY_URL = new URLSearchParams(location.search).get('pago') || localStorage.getItem('vb_pay') || '#';
-if (new URLSearchParams(location.search).get('pago')) localStorage.setItem('vb_pay', PAY_URL);
+// Link de pago fijo: se edita SOLO aquí, en el código. Nunca por parámetro de URL:
+// un enlace compartido con ?pago= o ?pro= no debe cambiar el destino ni desbloquear Pro.
+const PAY_URL = '#'; // <-- link de Mercado Pago de Saul va aquí
 document.getElementById('payLink').href = PAY_URL;
 
-if(new URLSearchParams(location.search).get('pro')==='activado')localStorage.setItem('vb_pro','1');
-let isPro=localStorage.getItem('vb_pro')==='1';
+// Activación Pro: solo con código entregado tras el pago. En el código va el
+// SHA-256 del código, nunca el código en texto plano. Pro vence a los 30 días
+// (precio /mes); renovar = código nuevo tras el siguiente pago.
+const PRO_CODE_SHA256 = '3e2579256b6bc23bce8c3a12088fd947bdee7e874b209b01f979c84bad3a3e07';
+localStorage.removeItem('vb_pro'); // limpia el desbloqueo viejo por URL
+let isPro = parseInt(localStorage.getItem('vb_pro_until') || '0') > Date.now();
 let credits=isPro?999999:parseInt(localStorage.getItem('vb_credits') ?? '3');
 function updateCredits(){document.getElementById('creditsBadge').textContent = isPro?'Pro activo ✓':(credits>0?credits+' pruebas gratis':'Pruebas agotadas');}
 updateCredits();
@@ -166,7 +170,16 @@ function switchTab(t){
   document.getElementById('tabCalc').classList.toggle('on',t==='calc');
 }
 function openModal(){document.getElementById('modal').classList.remove('hidden');}
-function activatePro(){const c=document.getElementById('proCode').value.trim().toUpperCase();if(c==='VENTABOOST249'||c==='VB-PRO-249'){localStorage.setItem('vb_pro','1');isPro=true;updateCredits();closeModal();alert('VentaBoost Pro activado. Generaciones ilimitadas.');}else{alert('Código no válido. Revisa tu comprobante de pago.');}}
+async function activatePro(){
+  const c=document.getElementById('proCode').value.trim().toUpperCase();
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));
+  const hex=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(hex===PRO_CODE_SHA256){
+    localStorage.setItem('vb_pro_until',String(Date.now()+30*24*60*60*1000));
+    isPro=true;updateCredits();closeModal();
+    alert('VentaBoost Pro activado por 30 días. Generaciones ilimitadas.');
+  }else{alert('Código no válido. Revisa el código que te entregamos tras tu pago.');}
+}
 function closeModal(){document.getElementById('modal').classList.add('hidden');}
 function setFee(){const v=document.getElementById('cPlatform').value;if(v!==''){document.getElementById('cFee').value=v;calc();}}
 
