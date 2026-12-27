@@ -139,6 +139,10 @@ footer{text-align:center;color:#94a3b8;font-size:13px;padding:0 16px 34px}
     <p style="color:var(--mut);font-size:14px">Generaciones ilimitadas, todos los tonos y calculadora completa para escalar tus ventas hoy mismo.</p>
     <div class="price"><b>$249 MXN</b> <span style="color:var(--mut)">/ mes ($14 USD)</span></div>
     <a class="pay" id="payLink" href="#" target="_blank" rel="noopener">Activar Acceso Pro Ahora</a>
+    <p style="font-size:13px;color:var(--mut)">¿Ya pagaste? Escribe tu código de activación:</p>
+    <input id="proCode" placeholder="Código Pro" style="margin-bottom:10px">
+    <button class="btn" style="width:100%" onclick="activatePro()">Activar Pro</button>
+    <div style="height:10px"></div>
     <button class="close" onclick="closeModal()">Cerrar</button>
   </div>
 </div>
@@ -149,8 +153,10 @@ const PAY_URL = new URLSearchParams(location.search).get('pago') || localStorage
 if (new URLSearchParams(location.search).get('pago')) localStorage.setItem('vb_pay', PAY_URL);
 document.getElementById('payLink').href = PAY_URL;
 
-let credits = parseInt(localStorage.getItem('vb_credits') ?? '3');
-function updateCredits(){document.getElementById('creditsBadge').textContent = credits>0 ? credits+' pruebas gratis' : 'Pruebas agotadas';}
+if(new URLSearchParams(location.search).get('pro')==='activado')localStorage.setItem('vb_pro','1');
+let isPro=localStorage.getItem('vb_pro')==='1';
+let credits=isPro?999999:parseInt(localStorage.getItem('vb_credits') ?? '3');
+function updateCredits(){document.getElementById('creditsBadge').textContent = isPro?'Pro activo ✓':(credits>0?credits+' pruebas gratis':'Pruebas agotadas');}
 updateCredits();
 
 function switchTab(t){
@@ -160,6 +166,7 @@ function switchTab(t){
   document.getElementById('tabCalc').classList.toggle('on',t==='calc');
 }
 function openModal(){document.getElementById('modal').classList.remove('hidden');}
+function activatePro(){const c=document.getElementById('proCode').value.trim().toUpperCase();if(c==='VENTABOOST249'||c==='VB-PRO-249'){localStorage.setItem('vb_pro','1');isPro=true;updateCredits();closeModal();alert('VentaBoost Pro activado. Generaciones ilimitadas.');}else{alert('Código no válido. Revisa tu comprobante de pago.');}}
 function closeModal(){document.getElementById('modal').classList.add('hidden');}
 function setFee(){const v=document.getElementById('cPlatform').value;if(v!==''){document.getElementById('cFee').value=v;calc();}}
 
@@ -187,14 +194,14 @@ function block(tag,color,text){
   return '<div class="out"><button class="copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.nextElementSibling.innerText);this.textContent=\'¡Copiado!\'">Copiar</button><span class="tag" style="color:'+color+'">'+tag+'</span><p>'+esc(text)+'</p></div>';
 }
 function generateCopy(){
-  if(credits<=0){openModal();return;}
+  if(!isPro&&credits<=0){openModal();return;}
   const n=document.getElementById('prodName').value.trim();
   const b=document.getElementById('prodBenefit').value.trim();
   const a=document.getElementById('prodAudience').value.trim()||'compradores online';
   const pr=document.getElementById('prodPrice').value.trim();
   const tone=document.getElementById('prodTone').value;
   if(!n||!b){alert('Ingresa nombre y beneficio del producto.');return;}
-  credits--;localStorage.setItem('vb_credits',credits);updateCredits();
+  if(!isPro){credits--;localStorage.setItem('vb_credits',credits);}updateCredits();
   const priceLine=pr?('\n💰 Precio: '+pr):'';
   const hooks={directo:'🛑 ATENCIÓN '+a.toUpperCase()+':',premium:'✨ Para '+a+' que no se conforman con lo básico:',urgente:'⏰ ÚLTIMAS PIEZAS para '+a+':',cercano:'Hola 👋 si eres de '+a+', esto te va a encantar:'};
   const seo='🔥 '+n.toUpperCase()+' — Ideal para '+a+'.\n\n'+b+'\n\n✅ Envío rápido y seguro a todo México.\n✅ Garantía de satisfacción.\n✅ Compra protegida.'+priceLine;
